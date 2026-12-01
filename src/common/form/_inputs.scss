@@ -1,0 +1,63 @@
+label {
+  cursor: pointer;
+
+  &:has(+ .m-input:disabled), &:has(+ .m-select:disabled), &:has(+ .m-textarea:disabled) {
+    cursor: not-allowed;
+    color: var(--m-color-text-tertiary);
+  }
+}
+
+.m-input, .m-select, .m-textarea {
+  background: var(--m-color-background-fade);
+  color: var(--m-color-text-primary);
+  padding: .7rem 1rem;
+  border: 1px solid var(--m-color-grey-fade);
+  cursor: pointer;
+  transition: outline-width .1s ease-in-out;
+  outline: 0 solid var(--m-color-main);
+  border-radius: .5rem;
+  font-size: inherit;
+
+  &:focus {
+    outline-width: 3px;
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: .45;
+  }
+  &.m-valid {
+    border-color: var(--m-color-success);
+  }
+  &.m-invalid {
+    border-color: var(--m-color-critical);
+  }
+}
+.m-textarea {
+  resize: vertical;
+
+  &:disabled {
+    resize: none;
+  }
+}
+.m-input[type="color"] {
+  width: 100%;
+  height: auto;
+  min-height: 3rem;
+  padding: 0;
+
+  &::-moz-color-swatch {
+    border: none;
+  }
+  &:disabled {
+    padding: .5rem;
+  }
+}
+.m-input[type="file"] {
+  background: transparent;
+  border: none;
+  padding: 0;
+
+  &:focus {
+    outline-width: 0;
+  }
+}
