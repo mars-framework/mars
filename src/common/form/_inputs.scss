@@ -1,12 +1,3 @@
-label {
-  cursor: pointer;
-
-  &:has(+ .m-input:disabled), &:has(+ .m-select:disabled), &:has(+ .m-textarea:disabled) {
-    cursor: not-allowed;
-    color: var(--m-color-text-tertiary);
-  }
-}
-
 .m-input, .m-select, .m-textarea {
   background: var(--m-color-background-fade);
   color: var(--m-color-text-primary);

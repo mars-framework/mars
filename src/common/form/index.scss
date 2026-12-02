@@ -1,1 +1,22 @@
-@forward "inputs";
+@use "inputs";
+@use "checkbox";
+
+.m-label {
+  cursor: pointer;
+
+  &:has(+ .m-input:disabled),
+  &:has(+ .m-select:disabled),
+  &:has(+ .m-textarea:disabled),
+  &:has(+ .m-checkbox:disabled),
+  &:has(+ .m-radio-button:disabled) {
+    cursor: not-allowed;
+    color: var(--m-color-text-tertiary);
+  }
+}
+
+.m-checkbox:disabled, .m-radio-button:disabled {
+  & + .m-label {
+    cursor: not-allowed;
+    color: var(--m-color-text-tertiary);
+  }
+}

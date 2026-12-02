@@ -1,0 +1,50 @@
+@use "../struct";
+
+.m-checkbox, .m-radio-button {
+  @extend .m-row, .m-center;
+  appearance: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--m-color-grey-fade);
+  cursor: pointer;
+  transition: background .1s ease-in-out, border .1s ease-in-out;
+  background: var(--m-color-background-fade);
+
+  &:hover, &:focus {
+    background: var(--m-color-main-fade);
+  }
+
+  &:checked {
+    background: var(--m-color-main);
+    border-color: var(--m-color-main);
+
+    &::before {
+      content: "\f633";
+      font-family: bootstrap-icons, sans-serif;
+      color: var(--m-color-button-text);
+      font-size: 2rem;
+      padding-right: .2rem;
+    }
+
+    &:hover, &:focus {
+      background: var(--m-color-main-half);
+    }
+  }
+
+  &:disabled {
+    background: transparent;
+    cursor: not-allowed;
+    opacity: 0.6;
+
+    &:checked {
+      background: var(--m-color-grey-fade);
+      border-color: var(--m-color-grey-fade);
+    }
+  }
+}
+.m-checkbox {
+  border-radius: 5px;
+}
+.m-radio-button {
+  border-radius: 50%;
+}
