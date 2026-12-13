@@ -1,0 +1,34 @@
+{
+  "name": "@mars/core",
+  "version": "0.1.0",
+  "description": "Framework MARS",
+  "main": "src/scss/mars.scss",
+  "sass": "src/scss/mars.scss",
+  "style": "dist/css/mars.css",
+  "exports": {
+    ".": {
+      "sass": "./src/scss/mars.scss",
+      "style": "./dist/css/mars.css",
+      "default": "./src/scss/mars.scss"
+    },
+    "./*.scss": {
+      "sass": "./src/scss/*.scss"
+    }
+  },
+  "files": [
+    "src/scss",
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "sass": ">=1.71.0"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  },
+  "scripts": {
+    "build:css": "sass src/scss/mars.scss dist/css/mars.css --style=compressed --no-source-map",
+    "prepublishOnly": "npm run build:css"
+  }
+}

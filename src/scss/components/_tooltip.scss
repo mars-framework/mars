@@ -1,0 +1,41 @@
+$duration: .15s;
+$radius: .8rem;
+
+@keyframes tooltip-exit {
+  50% {
+    transform: scale(90%);
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.m-tooltip {
+  background: var(--m-color-background-fade);
+  color: var(--m-color-text-primary);
+  border: 1px solid var(--m-color-grey-fade);
+  padding: .6rem 1.2rem;
+  border-radius: $radius;
+
+  &-panel {
+    background: none;
+    padding: 0;
+    border-radius: $radius;
+    max-width: 25rem;
+    white-space: normal;
+    pointer-events: none;
+    box-shadow: 0 0 8px 2px #0003;
+    z-index: 1000;
+    transition: all $duration ease-in-out;
+    opacity: 0;
+    transform: translateY(-4px);
+
+    &.m-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+.m-close-tooltip {
+  animation: tooltip-exit $duration ease-out;
+}

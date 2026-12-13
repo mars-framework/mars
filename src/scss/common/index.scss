@@ -1,0 +1,31 @@
+@forward "struct";
+@forward "text/index";
+@forward "link";
+@forward "button";
+@forward "cards/index";
+@forward "tag";
+@forward "form/index";
+@forward "table";
+
+* {
+  margin: 0;
+  font-family: Outfit, serif;
+  font-weight: 400;
+}
+
+html {
+  font-size: 10px;
+  scroll-behavior: smooth;
+}
+
+body {
+  @extend .m-area;
+  font-size: 1.6rem;
+  line-height: 2.2rem;
+  min-height: 100vh;
+}
+
+main {
+  @extend .m-column, .m-gap, .m-grow;
+  padding: 20px 40px 30px;
+}
