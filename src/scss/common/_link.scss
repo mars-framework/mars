@@ -1,11 +1,13 @@
 .m-link, .m-link:visited {
-  color: var(--m-color-main); //inherit;
+  color: var(--m-color-main);
 }
 
 .m-link {
   position: relative;
   background: none;
   text-decoration: none;
+  border: none;
+  cursor: pointer;
 
   &::after {
     content: "";
