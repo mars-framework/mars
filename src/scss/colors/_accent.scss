@@ -57,8 +57,7 @@
       }
     }
   }
-}
-
-.m-accent-area {
-  @include accent;
+  .m-tab.m-selected {
+    color: var(--m-color-main);
+  }
 }

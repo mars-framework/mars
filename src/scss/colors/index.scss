@@ -1,6 +1,6 @@
 @use "dark";
 @use "light";
-@forward "accent";
+@use "accent";
 
 body {
   --m-color-main: #2259b3; //oklch(0.4804 0.1546 259.92);
@@ -13,4 +13,8 @@ body {
 
 .m-light {
   @include light.light;
+}
+
+.m-accent {
+  @include accent.accent;
 }

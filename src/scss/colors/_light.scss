@@ -36,4 +36,8 @@
           var(--m-color-critical) var(--m-fade-factor),
           var(--m-color-background)
   );
+
+  .m-tab.m-selected {
+    color: var(--m-color-main);
+  }
 }
