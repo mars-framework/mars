@@ -1,0 +1,34 @@
+.m-segmented-control {
+  padding: .5rem;
+
+  &-option {
+    text-wrap: nowrap;
+    cursor: pointer;
+    transition: color .1s ease-in-out, background .1s ease-in-out;
+    padding: .5rem 1rem .4rem;
+    outline: none;
+    border-radius: .5rem;
+
+    &:hover, &:focus {
+      background: var(--m-color-main-fade);
+    }
+
+    &.m-selected {
+      background: var(--m-color-main);
+      color: var(--m-color-button-text);
+
+      &:hover, &:focus {
+        background: var(--m-color-main-half);
+      }
+    }
+
+    &[aria-disabled="true"] {
+      color: var(--m-color-grey-fade);
+      cursor: not-allowed;
+
+      &:hover, &:focus {
+        background: none;
+      }
+    }
+  }
+}

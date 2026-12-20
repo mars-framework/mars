@@ -16,7 +16,6 @@
 }
 
 .m-card {
-  @extend .m-column;
   @include alternate-backgrounds();
   border-radius: .5rem;
   padding: 1rem;
