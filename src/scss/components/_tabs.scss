@@ -16,7 +16,7 @@
     width: 0;
     height: 2px;
     transition: width .2s ease-in-out, left .2s ease-in-out;
-    border-radius: .5rem;
+    border-radius: 5px;
   }
 
   &:hover, &:focus {
@@ -44,5 +44,50 @@
   &-list {
     overflow: auto;
     padding-bottom: 1.5rem;
+  }
+  &-vertical-list {
+    @extend .m-tab-list;
+    padding: {
+      bottom: 0;
+      right: 1.5rem;
+    }
+  }
+}
+
+.m-vertical-tabs {
+  .m-tab {
+    padding: .6rem 1rem;
+
+    &::after {
+      left: 0;
+      top: 50%;
+      bottom: unset;
+      width: 3px;
+      height: 0;
+      transition: height .2s ease-in-out, top .2s ease-in-out;
+    }
+
+    &.m-selected {
+      background: var(--m-color-background-fade);
+
+      &:hover {
+        background: var(--m-color-main-fade);
+      }
+      &:focus {
+        background: var(--m-color-main);
+        color: var(--m-color-button-text);
+
+        &::after {
+          height: calc(100% - 1rem);
+          top: .5rem;
+          background: var(--m-color-button-text);
+        }
+      }
+
+      &::after {
+        height: calc(100% - 1.2rem);
+        top: .6rem;
+      }
+    }
   }
 }
