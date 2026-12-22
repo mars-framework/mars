@@ -1,0 +1,89 @@
+.m-toggle {
+  cursor: pointer;
+
+  &-slider {
+    position: relative;
+    background-color: var(--m-color-background-fade);
+    transition: background .2s, border-color .2s;
+    border-radius: 30px;
+    width: 4.6rem;
+    height: 2.4rem;
+    border: 1px solid var(--m-color-grey-fade);
+
+    &::before {
+      position: absolute;
+      content: "";
+      height: 1.6rem;
+      width: 1.6rem;
+      left: .4rem;
+      bottom: .4rem;
+      background-color: var(--m-color-text-primary);
+      border-radius: 50%;
+      transition:
+        transform .2s cubic-bezier(0.68, -0.55, 0.27, 1.55),
+        background .2s ease-in-out;
+      box-shadow: 0 2px 5px var(--m-color-shadow);
+    }
+  }
+  &-checkbox {
+    opacity: 0;
+    width: 0;
+    height: 0;
+
+    &:checked + .m-toggle-slider {
+      background: var(--m-color-main);
+      border-color: var(--m-color-main);
+
+      &::before {
+        transform: translateX(2.2rem);
+        background: var(--m-color-button-text);
+        animation: bounceOn 0.4s ease-out;
+      }
+    }
+
+    &:not(:checked) + .m-toggle-slider::before {
+      animation: bounceOff 0.4s ease-out;
+    }
+
+    &:focus-visible + .m-toggle-slider {
+      outline: 2px solid var(--m-color-main);
+      outline-offset: 2px;
+    }
+  }
+
+  &:hover, &:focus {
+    .m-toggle-slider {
+      background: var(--m-color-main-fade);
+    }
+    .m-toggle-checkbox:checked + .m-toggle-slider {
+      background: var(--m-color-main-half);
+    }
+  }
+
+  &.m-disabled {
+    cursor: not-allowed;
+    opacity: .6;
+
+    &:hover, &:focus {
+      .m-toggle-slider {
+        background: var(--m-color-background-fade);
+      }
+      .m-toggle-checkbox:checked + .m-toggle-slider {
+        background: var(--m-color-main);
+      }
+    }
+  }
+}
+
+@keyframes bounceOn {
+  0%   { transform: translateX(0); }
+  50%  { transform: translateX(2.4rem); }
+  70%  { transform: translateX(2rem); }
+  100% { transform: translateX(2.2rem); }
+}
+@keyframes bounceOff {
+  0%   { transform: translateX(2.2rem); }
+  50%  { transform: translateX(-.2rem); }
+  70%  { transform: translateX(.2rem); }
+  100% { transform: translateX(0); }
+}

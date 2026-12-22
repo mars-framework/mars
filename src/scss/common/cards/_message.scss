@@ -4,10 +4,10 @@
 .m-message {
   @extend .m-column;
   --border: var(--m-color-info);
-  --background: var(--m-color-info-fade);
+  --m-t-background: var(--m-color-info-fade);
   --color: color-mix(in srgb, var(--border) 75%, var(--m-color-button-text));
 
-  background: var(--background);
+  background: var(--m-t-background);
   border-left: 7px solid var(--border);
   border-radius: .5rem;
   gap: .6rem;
@@ -28,11 +28,11 @@
 
   &.m-success {
     --border: var(--m-color-success);
-    --background: var(--m-color-success-fade);
+    --m-t-background: var(--m-color-success-fade);
   }
 
   &.m-critical {
     --border: var(--m-color-critical);
-    --background: var(--m-color-critical-fade);
+    --m-t-background: var(--m-color-critical-fade);
   }
 }
