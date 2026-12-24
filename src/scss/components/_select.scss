@@ -1,0 +1,172 @@
+@use "../animations/overlay" as anim;
+
+.m-select-comp, .m-select-comp-input {
+  //border-radius: .5rem;
+}
+
+.m-select-comp {
+  /*color: var(--m-color-text);
+  background: var(--m-color-white);
+  border: 2px solid var(--m-color-secondary);
+  cursor: pointer;
+  box-sizing: border-box;
+  outline: none;
+  transition: all .2s ease-in-out;
+  padding: 0;
+
+  &-with-padding {
+    padding: .55rem .8rem;
+    user-select: none;
+
+    * {
+      user-select: none;
+    }
+  }*/
+
+  &[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: default;
+    pointer-events: none;
+    user-select: none;
+
+    * {
+      user-select: none;
+    }
+
+    &.m-ghost-button {
+      padding: .7rem 1rem;
+      color: var(--m-color-text-tertiary);
+    }
+  }
+
+  /*&:not([aria-disabled="true"]) {
+    &:focus, &:focus-within {
+      outline: 2px solid color-mix(in srgb, var(--m-color-main) 50%, transparent);
+    }
+  }*/
+
+  &[aria-expanded="true"] .m-combobox-label-arrow {
+    transform: rotate(180deg);
+  }
+
+  /*&-input {
+    //@extend .m-grow;
+    border: none;
+    padding: .8rem .8rem .5rem;
+    outline: none;
+  }*/
+
+  &-loading-area {
+    height: 3px;
+    position: relative;
+    overflow: hidden;
+
+    &.m-visible {
+      background: color-mix(in srgb, var(--utc-color-main) 20%, transparent);
+
+      &::after {
+        content: "";
+        height: 3px;
+        width: 10%;
+        background: color-mix(in srgb, var(--utc-color-main) 60%, transparent);
+        position: absolute;
+        top: 0;
+        left: -5%;
+        animation: accordion-slide 1.5s ease-in-out infinite alternate;
+      }
+    }
+  }
+}
+
+.m-combobox-label {
+  pointer-events: none;
+
+  &-icon, &-arrow {
+    font-size: 1.8rem;
+  }
+  &-icon.m-spaced {
+    margin-left: .8rem;
+  }
+  &-arrow {
+    transition: transform .2s ease-in-out;
+
+    &.m-spaced {
+      margin-right: .8rem;
+    }
+  }
+}
+
+.m-popup-container {
+  width: 100%;
+  background: var(--m-color-background-fade);
+  box-sizing: border-box;
+  overflow: hidden;
+  transform-origin: top;
+  box-shadow: 0 0 3px var(--m-color-shadow);
+  border-radius: 1rem;
+  border: 1px solid var(--m-color-grey-fade);
+  display: grid;
+  grid-template-rows: 0fr;
+  animation: grow-height .2s ease-out forwards;
+
+  > * {
+    min-height: 0;
+  }
+}
+
+.m-popup-header {
+  padding: .7rem .95rem .5rem;
+  background: var(--m-color-background);
+}
+
+.m-list-box {
+  gap: .2rem;
+  overflow: auto;
+  outline: none;
+  padding: 0 .7rem .7rem;
+
+  &[aria-multiselectable="false"] {
+    margin-top: .7rem;
+  }
+}
+
+.m-option {
+  cursor: pointer;
+  padding: .5rem 1rem;
+  outline: none;
+  border-radius: .5rem;
+  transition: background .1s ease-in-out;
+
+  &:hover, &[data-active="true"] {
+    background: var(--m-color-main-fade);
+  }
+
+  &[data-active="true"] {
+    outline-offset: -2px;
+    outline: 2px solid var(--m-color-main-half);
+  }
+
+  &[aria-selected="true"] {
+    background: var(--m-color-main);
+    color: var(--m-color-button-text);
+
+    &:hover, &[data-active="true"] {
+      background: var(--m-color-main-half);
+    }
+    &[data-active="true"] {
+      outline-color: var(--m-color-text-primary);
+    }
+  }
+
+  &:not([aria-selected="true"]) .m-check-icon {
+    display: none;
+  }
+
+  .m-option-icon, .m-check-icon {
+    font-size: 2rem;
+  }
+
+  &-text {
+    font-weight: 500;
+  }
+}
