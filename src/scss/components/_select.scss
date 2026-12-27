@@ -1,27 +1,11 @@
 @use "../animations/overlay" as anim;
 
-.m-select-comp, .m-select-comp-input {
-  //border-radius: .5rem;
-}
-
 .m-select-comp {
-  /*color: var(--m-color-text);
-  background: var(--m-color-white);
-  border: 2px solid var(--m-color-secondary);
-  cursor: pointer;
-  box-sizing: border-box;
-  outline: none;
-  transition: all .2s ease-in-out;
-  padding: 0;
+  overflow: hidden;
 
-  &-with-padding {
-    padding: .55rem .8rem;
-    user-select: none;
-
-    * {
-      user-select: none;
-    }
-  }*/
+  &.m-no-padding {
+    padding: 0;
+  }
 
   &[aria-disabled="true"] {
     opacity: 0.6;
@@ -36,44 +20,64 @@
     &.m-ghost-button {
       padding: .7rem 1rem;
       color: var(--m-color-text-tertiary);
+
+      &.m-no-padding {
+        padding: 0;
+      }
     }
   }
-
-  /*&:not([aria-disabled="true"]) {
-    &:focus, &:focus-within {
-      outline: 2px solid color-mix(in srgb, var(--m-color-main) 50%, transparent);
-    }
-  }*/
 
   &[aria-expanded="true"] .m-combobox-label-arrow {
     transform: rotate(180deg);
+
+    &.m-with-padding {
+      padding: {
+        left: 1rem;
+        right: 0;
+      };
+    }
   }
 
-  /*&-input {
-    //@extend .m-grow;
+  &-input {
     border: none;
-    padding: .8rem .8rem .5rem;
+    padding: .8rem .8rem;
     outline: none;
-  }*/
+    background: none;
+
+    &.m-reduce-padding-bottom {
+      padding-bottom: .5rem;
+    }
+  }
+
+  &.m-ghost-button {
+    gap: 0;
+
+    .m-select-comp-input {
+      color: var(--m-color-main);
+
+      &::placeholder {
+        color: var(--m-color-text-tertiary);
+      }
+    }
+  }
 
   &-loading-area {
     height: 3px;
     position: relative;
     overflow: hidden;
+    background: var(--m-color-main-half);
 
-    &.m-visible {
-      background: color-mix(in srgb, var(--utc-color-main) 20%, transparent);
-
-      &::after {
-        content: "";
-        height: 3px;
-        width: 10%;
-        background: color-mix(in srgb, var(--utc-color-main) 60%, transparent);
-        position: absolute;
-        top: 0;
-        left: -5%;
-        animation: accordion-slide 1.5s ease-in-out infinite alternate;
-      }
+    &::before {
+      content: "";
+      height: 100%;
+      width: 20%;
+      background: var(--m-color-button-text);
+      position: absolute;
+      top: 0;
+      left: -40%;
+      animation: sliding-loader 1.5s ease-in-out infinite;
+      border-radius: 3px;
+      transition: width .15s ease-in-out;
     }
   }
 }
@@ -85,13 +89,13 @@
     font-size: 1.8rem;
   }
   &-icon.m-spaced {
-    margin-left: .8rem;
+    margin-left: 1rem;
   }
   &-arrow {
     transition: transform .2s ease-in-out;
 
-    &.m-spaced {
-      margin-right: .8rem;
+    &.m-with-padding {
+      padding-right: 1rem;
     }
   }
 }

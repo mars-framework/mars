@@ -3,3 +3,7 @@
     grid-template-rows: 1fr;
   }
 }
+@keyframes sliding-loader {
+  20%  { transform: scaleX(2); }
+  100%  { transform: translateX(700%); }
+}
