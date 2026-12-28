@@ -1,0 +1,21 @@
+.m-progress-bar {
+  width: 100%;
+  height: .5rem;
+  border: none;
+  border-radius: .5rem;
+  background: var(--m-color-background-fade);
+
+  &::-moz-progress-bar, &::-webkit-progress-value {
+    background: var(--m-color-main);
+    border-radius: .5rem;
+  }
+
+  &.m-small {
+    height: .3rem;
+    border-radius: .3rem;
+
+    &::-moz-progress-bar, &::-webkit-progress-value {
+      border-radius: .3rem;
+    }
+  }
+}

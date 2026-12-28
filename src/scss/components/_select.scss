@@ -71,7 +71,7 @@
       content: "";
       height: 100%;
       width: 20%;
-      background: var(--m-color-button-text);
+      background: linear-gradient(90deg, transparent, var(--m-color-button-text), transparent);
       position: absolute;
       top: 0;
       left: -40%;
