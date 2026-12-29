@@ -22,10 +22,10 @@
     "LICENSE"
   ],
   "peerDependencies": {
-    "sass": ">=1.71.0"
+    "sass": ">=2.0.0"
   },
   "devDependencies": {
-    "sass": "^1.80.0"
+    "sass": "^2.0.0"
   },
   "scripts": {
     "build:css": "sass src/scss/mars.scss dist/css/mars.css --style=compressed --no-source-map",
