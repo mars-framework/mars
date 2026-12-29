@@ -1,0 +1,95 @@
+@use "../animations/animations";
+
+.m-toast-list-fondation {
+  --padding: 2rem;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  padding: var(--padding);
+  pointer-events: none;
+  height: calc(100vh - var(--padding)*2);
+  width: calc(100vw - var(--padding)*2);
+}
+
+.m-toast {
+  background: var(--m-color-background-fade);
+  pointer-events: initial;
+  width: 20vw;
+  overflow: hidden;
+  box-shadow: 1px 1px 3px 1px var(--m-color-shadow);
+  border-radius: .5rem;
+  border: 1px solid var(--m-color-grey-fade);
+
+  &-content {
+    padding: 1rem 1rem 0;
+
+    &.m-equalizer {
+      padding: 1rem;
+    }
+  }
+
+  &-header {
+    .m-ico-button {
+      width: 3rem;
+      height: 3rem;
+    }
+  }
+  &-icon {
+    font-size: 2rem;
+  }
+  &-button-list {
+    list-style: none;
+    padding: 0;
+  }
+  &-progress-bar {
+    background: var(--m-color-main-fade);
+    height: .4rem;
+    width: 100%;
+
+    &-content {
+      height: 100%;
+      background: var(--m-color-main);
+      transition: width .1s ease-in-out;
+    }
+  }
+
+  // Animation
+  &-enter-east {
+    @extend .from-right;
+  }
+  &-enter-north {
+    @extend .from-top;
+  }
+  &-enter-south {
+    @extend .from-bottom;
+  }
+  &-enter-west {
+    @extend .from-left;
+  }
+  &-exit-east {
+    @extend .to-right;
+  }
+  &-exit-north {
+    @extend .to-top;
+  }
+  &-exit-south {
+    @extend .to-bottom;
+  }
+  &-exit-west {
+    @extend .to-left;
+  }
+}
+
+/* Media queries */
+@media (max-width: 992px) {
+  .m-toast {
+    width: 50vw;
+  }
+}
+@media (max-width: 500px) {
+  .m-toast {
+    width: 100%;
+  }
+}

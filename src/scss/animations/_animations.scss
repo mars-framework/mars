@@ -75,15 +75,6 @@ $animation-timing: ease-in-out !default;
 .pop {
   animation: pop $duration $animation-timing;
 }
-/*@keyframes rack-slide {
-  50% {
-    transform: scaleX(200%) translateX(500%);
-
-  }
-  to {
-    transform: translateX(600%);
-  }
-}*/
 @keyframes rotate {
   100% {
     transform: rotate(1turn)
@@ -92,26 +83,6 @@ $animation-timing: ease-in-out !default;
 .rotate {
   animation: rotate $duration $animation-timing;
 }
-/*@keyframes slide-to-right {
-  0% {
-    background-position: right
-  }
-}
-@keyframes smooth-list-close {
-  100% {
-    max-height: 0;
-    opacity: 0;
-  }
-}
-@keyframes smooth-list-open {
-  0% {
-    max-height: 0;
-    opacity: 0;
-  }
-  16.7% {
-    opacity: 1;
-  }
-}*/
 @keyframes to-bottom {
   to {
     transform: translateY(100%);
