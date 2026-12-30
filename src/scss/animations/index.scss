@@ -1,2 +1,5 @@
-@forward "animations" as m-anim-*;
-@forward "overlay" as m-anim-*;
+@forward "animations" with (
+  $duration: .15s !default,
+  $animation-timing: ease-in-out !default,
+);
+@forward "overlay";

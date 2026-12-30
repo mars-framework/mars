@@ -1,4 +1,4 @@
-@use "../animations/animations";
+@use "../animations/animations" as animations;
 
 .m-toast-list-fondation {
   --padding: 2rem;
@@ -57,28 +57,28 @@
 
   // Animation
   &-enter-east {
-    @extend .from-right;
+    @extend .m-anim-from-right;
   }
   &-enter-north {
-    @extend .from-top;
+    @extend .m-anim-from-top;
   }
   &-enter-south {
-    @extend .from-bottom;
+    @extend .m-anim-from-bottom;
   }
   &-enter-west {
-    @extend .from-left;
+    @extend .m-anim-from-left;
   }
   &-exit-east {
-    @extend .to-right;
+    @extend .m-anim-to-right;
   }
   &-exit-north {
-    @extend .to-top;
+    @extend .m-anim-to-top;
   }
   &-exit-south {
-    @extend .to-bottom;
+    @extend .m-anim-to-bottom;
   }
   &-exit-west {
-    @extend .to-left;
+    @extend .m-anim-to-left;
   }
 }
 

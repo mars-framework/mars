@@ -1,14 +1,6 @@
-$duration: .15s;
-$radius: .8rem;
+@use "../animations/animations" as animations;
 
-@keyframes tooltip-exit {
-  50% {
-    transform: scale(90%);
-  }
-  to {
-    opacity: 0;
-  }
-}
+$radius: .8rem;
 
 .m-tooltip {
   background: var(--m-color-background-fade);
@@ -26,7 +18,7 @@ $radius: .8rem;
     pointer-events: none;
     box-shadow: 0 0 8px 2px var(--m-color-shadow);
     z-index: 1000;
-    transition: all $duration ease-in-out;
+    transition: all .15s ease-in-out;
     opacity: 0;
     transform: translateY(-4px);
 
@@ -37,5 +29,5 @@ $radius: .8rem;
   }
 }
 .m-close-tooltip {
-  animation: tooltip-exit $duration ease-out;
+  animation: tooltip-exit animations.$duration ease-out;
 }

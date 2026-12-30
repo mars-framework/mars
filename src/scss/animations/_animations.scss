@@ -7,7 +7,7 @@ $animation-timing: ease-in-out !default;
     scale: 0;
   }
 }
-.fade {
+.m-anim-fade {
   animation: fade $duration $animation-timing;
 }
 @keyframes from-bottom {
@@ -20,7 +20,7 @@ $animation-timing: ease-in-out !default;
     transform: translateY(-20px);
   }
 }
-.from-bottom {
+.m-anim-from-bottom {
   animation: from-bottom $duration $animation-timing;
 }
 @keyframes from-left {
@@ -33,7 +33,7 @@ $animation-timing: ease-in-out !default;
     transform: translateX(20px);
   }
 }
-.from-left {
+.m-anim-from-left {
   animation: from-left $duration $animation-timing;
 }
 @keyframes from-right {
@@ -46,7 +46,7 @@ $animation-timing: ease-in-out !default;
     transform: translateX(-20px);
   }
 }
-.from-right {
+.m-anim-from-right {
   animation: from-right $duration $animation-timing;
 }
 @keyframes from-top {
@@ -59,7 +59,7 @@ $animation-timing: ease-in-out !default;
     transform: translateY(-20px);
   }
 }
-.from-top {
+.m-anim-from-top {
   animation: from-top $duration $animation-timing;
 }
 @keyframes pop {
@@ -72,7 +72,7 @@ $animation-timing: ease-in-out !default;
     scale: 1.1;
   }
 }
-.pop {
+.m-anim-pop {
   animation: pop $duration $animation-timing;
 }
 @keyframes rotate {
@@ -80,7 +80,7 @@ $animation-timing: ease-in-out !default;
     transform: rotate(1turn)
   }
 }
-.rotate {
+.m-anim-rotate {
   animation: rotate $duration $animation-timing;
 }
 @keyframes to-bottom {
@@ -89,7 +89,7 @@ $animation-timing: ease-in-out !default;
     opacity: 0;
   }
 }
-.to-bottom {
+.m-anim-to-bottom {
   animation: to-bottom $duration $animation-timing;
 }
 @keyframes to-left {
@@ -98,7 +98,7 @@ $animation-timing: ease-in-out !default;
     opacity: 0;
   }
 }
-.to-left {
+.m-anim-to-left {
   animation: to-left $duration $animation-timing;
 }
 @keyframes to-right {
@@ -107,7 +107,7 @@ $animation-timing: ease-in-out !default;
     opacity: 0;
   }
 }
-.to-right {
+.m-anim-to-right {
   animation: to-right $duration $animation-timing;
 }
 @keyframes to-top {
@@ -116,14 +116,22 @@ $animation-timing: ease-in-out !default;
     opacity: 0;
   }
 }
-.to-top {
+.m-anim-to-top {
   animation: to-top $duration $animation-timing;
+}
+@keyframes tooltip-exit {
+  50% {
+    transform: scale(90%);
+  }
+  to {
+    opacity: 0;
+  }
 }
 @keyframes transparent {
   to {
     opacity: 0;
   }
 }
-.transparent {
+.m-anim-transparent {
   animation: transparent $duration $animation-timing;
 }
