@@ -1,4 +1,4 @@
-@use "../animations/overlay" as anim;
+@use "list-box";
 
 .m-select-comp {
   overflow: hidden;
@@ -101,76 +101,12 @@
 }
 
 .m-list-box {
-  gap: .2rem;
-  overflow: auto;
-  outline: none;
-  padding: 0 .7rem .7rem;
-
-  &[aria-multiselectable="false"] {
-    margin-top: .7rem;
-  }
-
-  &-container {
-    width: 100%;
-    background: var(--m-color-background-fade);
-    box-sizing: border-box;
-    overflow: hidden;
-    transform-origin: top;
-    box-shadow: 0 0 3px var(--m-color-shadow);
-    border-radius: 1rem;
-    border: 1px solid var(--m-color-grey-fade);
-    display: grid;
-    grid-template-rows: 0fr;
-    animation: grow-height .2s ease-out forwards;
-
-    > * {
-      min-height: 0;
-    }
+  &.m-without-padding-top {
+    padding: 0 .7rem .7rem;
   }
 
   &-header {
     padding: .7rem .95rem .5rem;
-    background: var(--m-color-background);
-  }
-}
-
-.m-option {
-  cursor: pointer;
-  padding: .5rem 1rem;
-  outline: none;
-  border-radius: .5rem;
-  transition: background .1s ease-in-out;
-
-  &:hover, &[data-active="true"] {
-    background: var(--m-color-main-fade);
-  }
-
-  &[data-active="true"] {
-    outline-offset: -2px;
-    outline: 2px solid var(--m-color-main-half);
-  }
-
-  &[aria-selected="true"] {
-    background: var(--m-color-main);
-    color: var(--m-color-button-text);
-
-    &:hover, &[data-active="true"] {
-      background: var(--m-color-main-half);
-    }
-    &[data-active="true"] {
-      outline-color: var(--m-color-text-primary);
-    }
-  }
-
-  &:not([aria-selected="true"]) .m-check-icon {
-    display: none;
-  }
-
-  .m-option-icon, .m-check-icon {
-    font-size: 2rem;
-  }
-
-  &-text {
-    font-weight: 500;
+    background: var(--m-color-background-fade);
   }
 }
