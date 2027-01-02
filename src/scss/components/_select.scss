@@ -29,13 +29,6 @@
 
   &[aria-expanded="true"] .m-combobox-label-arrow {
     transform: rotate(180deg);
-
-    &.m-with-padding {
-      padding: {
-        left: 1rem;
-        right: 0;
-      };
-    }
   }
 
   &-input {
@@ -43,6 +36,7 @@
     padding: .8rem .8rem;
     outline: none;
     background: none;
+    color: inherit;
 
     &.m-reduce-padding-bottom {
       padding-bottom: .5rem;
@@ -88,16 +82,12 @@
   &-icon, &-arrow {
     font-size: 1.8rem;
   }
-  &-icon.m-spaced {
-    margin-left: 1rem;
-  }
   &-arrow {
     transition: transform .2s ease-in-out;
-
-    &.m-with-padding {
-      padding-right: 1rem;
-    }
   }
+}
+.m-combobox-container {
+  padding-right: 1rem;
 }
 
 .m-list-box {
